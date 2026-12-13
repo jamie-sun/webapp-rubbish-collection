@@ -28,7 +28,11 @@ function urlBase64ToUint8Array(base64String: string) {
 }
 
 function detectSupport(): Support {
-  if ("serviceWorker" in navigator && "PushManager" in window && "Notification" in window) {
+  if (
+    "serviceWorker" in navigator &&
+    "PushManager" in window &&
+    "Notification" in window
+  ) {
     return "supported";
   }
   const isIOS =
@@ -160,7 +164,11 @@ export default function BinReminder() {
           applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
         }));
 
-      const result = await subscribe(sub.toJSON(), selected.id, selected.address);
+      const result = await subscribe(
+        sub.toJSON(),
+        selected.id,
+        selected.address,
+      );
       if (!result.ok) {
         setNotice({ kind: "error", text: result.error });
         return;
@@ -193,7 +201,10 @@ export default function BinReminder() {
     );
     setBusy(null);
     if (result.ok) {
-      setNotice({ kind: "success", text: "Test notification sent. It should arrive in a few seconds." });
+      setNotice({
+        kind: "success",
+        text: "Test notification sent. It should arrive in a few seconds.",
+      });
       return;
     }
     if (result.gone) await forgetDevice();
@@ -210,9 +221,15 @@ export default function BinReminder() {
     }));
     if (result.ok) {
       await forgetDevice();
-      setNotice({ kind: "success", text: "Reminders turned off for this device." });
+      setNotice({
+        kind: "success",
+        text: "Reminders turned off for this device.",
+      });
     } else {
-      setNotice({ kind: "error", text: "Couldn't turn off reminders. Try again." });
+      setNotice({
+        kind: "error",
+        text: "Couldn't turn off reminders. Try again.",
+      });
     }
     setBusy(null);
   }
@@ -230,7 +247,9 @@ export default function BinReminder() {
   const noticeEl = notice && (
     <p
       role={notice.kind === "error" ? "alert" : "status"}
-      className={notice.kind === "error" ? styles.noticeError : styles.noticeSuccess}
+      className={
+        notice.kind === "error" ? styles.noticeError : styles.noticeSuccess
+      }
     >
       {notice.text}
     </p>
@@ -240,7 +259,7 @@ export default function BinReminder() {
     <>
       {loading && (
         <p className={styles.hint}>
-          <span className={styles.spinner} /> Checking with Auckland Council…
+          <span className={styles.spinner} /> Loading collection days...
         </p>
       )}
       {error && <p className={styles.errorText}>{error}</p>}
@@ -259,13 +278,17 @@ export default function BinReminder() {
         </div>
         <p className={styles.address}>{info.address}</p>
         <p className={styles.text}>
-          You&apos;ll get a notification on this device the evening before each
+          You'll get a notification on this device the evening before each
           collection.
         </p>
         {collectionsEl}
         <div className={styles.actions}>
           <button className={styles.pill} onClick={sendTest} disabled={!!busy}>
-            {busy === "test" ? <span className={styles.spinner} /> : "Send a test"}
+            {busy === "test" ? (
+              <span className={styles.spinner} />
+            ) : (
+              "Send a test"
+            )}
           </button>
           <button
             className={styles.pill}
@@ -274,7 +297,11 @@ export default function BinReminder() {
           >
             Change address
           </button>
-          <button className={styles.pillDanger} onClick={turnOff} disabled={!!busy}>
+          <button
+            className={styles.pillDanger}
+            onClick={turnOff}
+            disabled={!!busy}
+          >
             {busy === "off" ? <span className={styles.spinner} /> : "Turn off"}
           </button>
         </div>
@@ -324,7 +351,7 @@ export default function BinReminder() {
               <>
                 <p className={styles.text}>
                   Your browser will ask for permission to show notifications.
-                  You&apos;ll get one the evening before each collection.
+                  You'll get one the evening before each collection.
                 </p>
                 <button
                   className={styles.button}
@@ -358,8 +385,8 @@ export default function BinReminder() {
 
             {support === "unsupported" && (
               <p className={styles.text}>
-                This browser can&apos;t receive push notifications. Try Chrome,
-                Edge, Firefox or Safari.
+                This browser can't receive push notifications. Try Chrome, Edge,
+                Firefox or Safari.
               </p>
             )}
 

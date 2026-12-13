@@ -9,8 +9,8 @@ const ADDRESS_CONCURRENCY = 4;
 
 export function reminderPayload(collection: Collection): PushPayload {
   return {
-    title: "Bins out tonight",
-    body: `${binsLabel(collection)} collection tomorrow, ${formatCollectionDate(collection.date)}.`,
+    title: "Rubbish out tonight",
+    body: `♻️ ${binsLabel(collection)} collection tomorrow, ${formatCollectionDate(collection.date)}.`,
     tag: `collection-${collection.date}`,
     url: "/",
   };
@@ -72,7 +72,8 @@ export async function runReminders(now = new Date()): Promise<RunSummary> {
     await Promise.all(
       subs.map(async (sub) => {
         try {
-          if ((await notifySubscriber(sub, payload)) === "gone") summary.removed++;
+          if ((await notifySubscriber(sub, payload)) === "gone")
+            summary.removed++;
           else summary.sent++;
         } catch (err) {
           summary.errors.push(`sub ${sub.id}: ${(err as Error).message}`);

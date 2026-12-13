@@ -16,9 +16,9 @@ export default function AddressSearch({ onSelect, autoFocus }: Props) {
   const [found, setFound] = useState<Address[]>([]);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
-  const [searchStatus, setSearchStatus] = useState<"idle" | "loading" | "error">(
-    "idle",
-  );
+  const [searchStatus, setSearchStatus] = useState<
+    "idle" | "loading" | "error"
+  >("idle");
   const skipNextSearch = useRef(false);
 
   useEffect(() => {
@@ -57,7 +57,8 @@ export default function AddressSearch({ onSelect, autoFocus }: Props) {
   const searching = query.trim().length >= MIN_ADDRESS_QUERY;
   const results = searching ? found : [];
   const status = searching ? searchStatus : "idle";
-  const showEmpty = open && status === "idle" && searching && results.length === 0;
+  const showEmpty =
+    open && status === "idle" && searching && results.length === 0;
 
   function choose(address: Address) {
     skipNextSearch.current = true;
@@ -97,7 +98,9 @@ export default function AddressSearch({ onSelect, autoFocus }: Props) {
           aria-autocomplete="list"
           aria-expanded={open && results.length > 0}
           aria-controls={listId}
-          aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
+          aria-activedescendant={
+            active >= 0 ? `${listId}-${active}` : undefined
+          }
           autoComplete="off"
           autoFocus={autoFocus}
           placeholder="Start typing, e.g. 1 Queen Street"
@@ -139,7 +142,7 @@ export default function AddressSearch({ onSelect, autoFocus }: Props) {
       )}
       {status === "error" && (
         <p className={styles.errorText}>
-          Address search isn&apos;t working right now. Try again in a moment.
+          Address search isn't working right now. Try again in a moment.
         </p>
       )}
     </div>

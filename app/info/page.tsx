@@ -50,8 +50,8 @@ export default function InfoPage() {
           </li>
           <li>
             <strong>Get a notification.</strong> The evening before each
-            collection, you&apos;ll get a notification saying which bins are
-            going out.
+            collection, you'll get a notification saying which bins are going
+            out.
           </li>
         </ol>
       </section>
