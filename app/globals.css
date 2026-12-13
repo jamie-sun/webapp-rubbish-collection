@@ -19,6 +19,7 @@ html {
   /* Light green: header background gradient and Tip border */
   --colour-mint-50: #ecfdf5;
   --colour-mint-200: #a7f3d0;
+  --colour-mint-800: #065f46;
 
   /* Accent: light greys, with a dark grey for icons and labels on them.
      accent-100 and accent-fg are mirrored in lib/constants.ts for the app icon. */

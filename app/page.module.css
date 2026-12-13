@@ -114,9 +114,9 @@
 .navLinkActive,
 .navLinkActive:hover {
   font-weight: bold;
-  color: var(--colour-ink);
-  background: var(--colour-accent-100);
-  border-color: var(--colour-accent-300);
+  color: var(--colour-mint-800);
+  background: var(--colour-mint-50);
+  border-color: var(--colour-mint-200);
 }
 
 /* Info page */
