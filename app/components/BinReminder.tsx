@@ -288,7 +288,7 @@ export default function BinReminder() {
       <section className={styles.step}>
         <div className={styles.stepHeader}>
           <h2 className={styles.stepTitle}>
-            {changing ? "Change your address" : "Find your address"}
+            {changing ? "Change your address" : "1. Find your address"}
           </h2>
           {changing && (
             <button

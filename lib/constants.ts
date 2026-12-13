@@ -1,8 +1,8 @@
 // Values shared by the server, the client, the manifest and the icons.
 // Keep this file free of server-only imports: client components use it.
 
-export const APP_NAME = "Bin Day Reminder";
-export const APP_SHORT_NAME = "Bin Day";
+export const APP_NAME = "♻️ Rubbish Day Reminder";
+export const APP_SHORT_NAME = "Rubbish Reminder";
 export const APP_DESCRIPTION =
   "Get a notification the night before your Auckland rubbish, recycling and food scraps collection.";
 

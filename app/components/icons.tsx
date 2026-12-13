@@ -18,6 +18,28 @@ export function TipIcon() {
   );
 }
 
+/** Sliders: the "Set up" page */
+export function SetupIcon() {
+  return (
+    <svg {...base} width={16} height={16}>
+      <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" />
+      <circle cx="16" cy="6" r="2" />
+      <circle cx="10" cy="12" r="2" />
+      <circle cx="18" cy="18" r="2" />
+    </svg>
+  );
+}
+
+/** Circled "i": the "Info" page */
+export function InfoIcon() {
+  return (
+    <svg {...base} width={16} height={16}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5M12 8h.01" />
+    </svg>
+  );
+}
+
 export function BellIcon() {
   return (
     <svg {...base}>

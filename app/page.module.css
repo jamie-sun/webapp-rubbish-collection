@@ -75,11 +75,55 @@
   border-top: 1px solid var(--colour-border);
 }
 
-/* Intro blocks */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 2.8rem;
+}
+
+/* Page navigation: pill buttons under the header */
+
+.nav {
+  display: flex;
+  gap: 0.8rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--colour-border);
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.6rem;
+  font-size: 1.5rem;
+  color: var(--colour-body);
+  background: var(--colour-white);
+  border: 1px solid var(--colour-border);
+  border-radius: 999px;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.navLink:hover {
+  color: var(--colour-ink);
+  background: var(--colour-accent-50);
+  border-color: var(--colour-accent-300);
+}
+
+.navLinkActive,
+.navLinkActive:hover {
+  font-weight: bold;
+  color: var(--colour-ink);
+  background: var(--colour-accent-100);
+  border-color: var(--colour-accent-300);
+}
+
+/* Info page */
 
 .infoCard {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 1.6rem;
   padding: 2rem 2.2rem;
   background: var(--colour-white);
@@ -111,10 +155,19 @@
   margin-top: 0.2rem;
 }
 
-.intro {
+.howList {
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;
+  gap: 1.2rem;
+  padding-left: 2.4rem;
+  list-style: decimal;
+  font-size: 1.6rem;
+  line-height: 1.6;
+  color: var(--colour-body);
+}
+
+.howList strong {
+  color: var(--colour-ink);
 }
 
 .features {
