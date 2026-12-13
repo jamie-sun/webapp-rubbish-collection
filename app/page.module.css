@@ -114,9 +114,9 @@
 .navLinkActive,
 .navLinkActive:hover {
   font-weight: bold;
-  color: var(--colour-mint-800);
-  background: var(--colour-mint-50);
-  border-color: var(--colour-mint-200);
+  color: var(--colour-ink);
+  background: var(--colour-accent-100);
+  border-color: var(--colour-accent-300);
 }
 
 /* Info page */
@@ -246,7 +246,7 @@
   color: var(--colour-red);
 }
 
-/* Small grey tags: "Active" and "Today"/"Tomorrow" */
+/* Small tags: "Active" (green) and "Today"/"Tomorrow" (grey) */
 .badgeOn,
 .when {
   font-weight: bold;
@@ -262,13 +262,16 @@
   gap: 0.6rem;
   padding: 0.4rem 1.2rem;
   font-size: 1.3rem;
+  color: var(--colour-mint-800);
+  background: var(--colour-mint-50);
+  border-color: var(--colour-mint-200);
 }
 
 .badgeDot {
   width: 0.8rem;
   height: 0.8rem;
   border-radius: 50%;
-  background: var(--colour-accent-fg);
+  background: var(--colour-mint-800);
 }
 
 /* Address search */
