@@ -6,38 +6,36 @@ html {
 
 :root {
   --font-primary: var(--font-segoe-ui), system-ui, sans-serif;
-  --font-secondary: var(--font-consolas), monospace;
 
   --colour-white: #ffffff;
-  --colour-dark: #333333;
-  --colour-light: #f5f5f5;
-  --colour-gray-light: #e0e0e0;
-  --colour-gray: #666666;
-  --colour-gray-dark: #888888;
-  --colour-green: #b7e4c7;
-  --colour-green-light: #f0fff4;
+  --colour-ink: #111827;
+  --colour-body: #4b5563;
+  --colour-muted: #6b7280;
+  --colour-border: #e5e7eb;
   --colour-red: #c00000;
   --colour-red-light: #f5c2c2;
   --colour-red-xlight: #fff5f5;
 
-  --background: var(--colour-light);
-  --foreground: var(--colour-dark);
-}
+  /* Light green: header background gradient and Tip border */
+  --colour-mint-50: #ecfdf5;
+  --colour-mint-200: #a7f3d0;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-}
+  /* Accent: light greys, with a dark grey for icons and labels on them.
+     accent-100 and accent-fg are mirrored in lib/constants.ts for the app icon. */
+  --colour-accent-50: #f9fafb;
+  --colour-accent-100: #f3f4f6;
+  --colour-accent-200: var(--colour-border);
+  --colour-accent-300: #d1d5db;
+  --colour-accent-fg: #374151;
 
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-} */
+  /* Auckland Council bin lid colours */
+  --colour-bin-rubbish: #c0392b;
+  --colour-bin-recycling: #f2c200;
+  --colour-bin-food: #7cb342;
+}
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--colour-white);
+  color: var(--colour-ink);
   font-family: var(--font-primary);
 }
